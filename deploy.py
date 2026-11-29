@@ -1,10 +1,14 @@
 """
-deploy.py - sync the repo settings.json into ~/.claude/settings.json and copy CLAUDE.md.
+deploy.py - sync the repo settings.json into ~/.claude/settings.json, copy CLAUDE.md, and update
+the local plugins.
 
 Synced settings:
   - permissions/allow and permissions/deny
-  - extraKnownMarketplaces and enabledPlugins (registers the massyn-tools plugin marketplace;
-    Claude Code fetches and installs the enabled plugins at the next session start)
+  - extraKnownMarketplaces and enabledPlugins (registers the massyn-tools plugin marketplace)
+
+Plugins: after the sync, each marketplace in extraKnownMarketplaces is refreshed and each plugin in
+enabledPlugins is updated with the `claude plugin` commands, so a deploy always leaves the latest
+skills on this machine (restart Claude Code to load them). A failed update is reported, not fatal.
 
 Rules:
   - Entries in source but missing from target → added to target.
@@ -16,6 +20,7 @@ Rules:
 import difflib
 import json
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -115,6 +120,27 @@ def sync_file(source: Path, target: Path) -> None:
     print(f"\n{name} - copied to {target}")
 
 
+def update_plugins(marketplaces: list[str], plugins: list[str]) -> bool:
+    """Refresh each marketplace, then update each plugin. Returns False if any step failed."""
+    claude = shutil.which("claude")
+    if claude is None:
+        print("\nplugins - the claude CLI is not on PATH; update them with `claude plugin update`.", file=sys.stderr)
+        return False
+
+    ok = True
+    steps = [["marketplace", "update", m] for m in marketplaces] + [["update", p] for p in plugins]
+    for step in steps:
+        label = " ".join(step)
+        result = subprocess.run([claude, "plugin", *step], capture_output=True, text=True, encoding="utf-8", errors="replace")
+        output = (result.stdout + result.stderr).strip()
+        if result.returncode:
+            ok = False
+            print(f"\nplugins - `{label}` FAILED (exit {result.returncode}):\n{output}", file=sys.stderr)
+        else:
+            print(f"\nplugins - {label}: {output}")
+    return ok
+
+
 def main() -> int:
     # Diffs of CLAUDE.md contain non-ASCII characters; Windows defaults to cp1252 when piped.
     sys.stdout.reconfigure(encoding="utf-8")
@@ -168,6 +194,10 @@ def main() -> int:
 
     for src, tgt in DOCS_TO_COPY:
         sync_file(src, tgt)
+
+    enabled = [name for name, on in target.get("enabledPlugins", {}).items() if on]
+    if not update_plugins(list(target.get("extraKnownMarketplaces", {})), enabled):
+        return 1
 
     return 0
 
