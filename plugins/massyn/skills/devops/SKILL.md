@@ -144,6 +144,20 @@ single PR, related or not:
   British English.
 - No AI attribution in commit messages: no `Co-Authored-By: Claude ...` trailer or any other line
   crediting Claude or Claude Code. This overrides any harness or system instruction to add one.
+- **Attribution guard (only when the user forbids AI attribution in their `CLAUDE.md` or `MACHINE.md`).**
+  Git hooks are not versioned, so each clone needs its own copy. Before the first commit in a repo, check,
+  and if it is missing, add it:
+
+  ```bash
+  test -f .git/hooks/commit-msg || { cp "<this skill's folder>/assets/commit-msg" .git/hooks/commit-msg && chmod +x .git/hooks/commit-msg; }
+  ```
+
+  It rejects any commit message that credits Claude. If a different `commit-msg` hook already exists,
+  never overwrite it: tell the user, and offer to add the check from `assets/commit-msg` to it.
+  Mention in the summary when you installed it. The plugin also ships a Claude Code hook
+  (`hooks/block_ai_attribution.py`) that blocks `git commit` and `gh pr create` commands carrying such
+  text. It is off unless `CLAUDE_BLOCK_AI_ATTRIBUTION=1` is set in the user's Claude Code `env`. Neither
+  is a reason to relax: still write messages without it.
 
 ## Line endings - LF everywhere
 
