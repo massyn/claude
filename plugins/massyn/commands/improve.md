@@ -1,5 +1,5 @@
 ---
-description: Audit CLAUDE.md files and skills, and propose moving rules to the layer they belong in (read-only until you choose)
+description: Improve repos, skills and ways of working: consolidate rules, fix spelling, upgrade stale pins, check standards (read-only except spelling until you choose)
 ---
 
 Load the `massyn:improve` skill and run its procedure across the user's repos and `~/.claude`.
