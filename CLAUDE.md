@@ -1,3 +1,7 @@
+@MACHINE.md
+
+<!-- MACHINE.md is imported above. It holds this user's personal preferences and facts about this computer; shared conventions live in the massyn plugin skills. A project CLAUDE.md overrides both. -->
+
 # !!! NO AI ATTRIBUTION. EVER. !!!
 
 **NEVER add a `Co-Authored-By` line to a git commit. NEVER add an AI attribution footer (for example `🤖 Generated with Claude Code`) to a pull request body, commit message or anywhere else.**

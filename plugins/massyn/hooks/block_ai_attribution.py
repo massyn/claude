@@ -1,4 +1,4 @@
-"""PreToolUse hook: block `git commit` and `gh pr create/edit` commands that credit Claude.
+"""PreToolUse hook (opt-in: set CLAUDE_BLOCK_AI_ATTRIBUTION=1 in the Claude Code env): block `git commit` and `gh pr create/edit` commands that credit Claude.
 
 Reads the hook JSON on stdin. If the Bash command is a commit or PR command and its text, or the
 file it reads the message from (-F, --file, --body-file), contains AI attribution, exit 2 so the
@@ -8,6 +8,7 @@ Keep PATTERN in step with skills/devops/assets/commit-msg.
 """
 
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -22,6 +23,8 @@ def message_files(command: str) -> list[Path]:
 
 
 def main() -> int:
+    if os.environ.get("CLAUDE_BLOCK_AI_ATTRIBUTION") != "1":
+        return 0
     try:
         command = json.load(sys.stdin).get("tool_input", {}).get("command", "")
     except (ValueError, AttributeError) as exc:
