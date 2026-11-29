@@ -130,6 +130,24 @@ single PR, related or not:
    Find them all with a search for the old version string. CI (e.g. posture's `publish.yml`) fails the PR
    when the locations disagree or the version is not above PyPI's.
 
+### Dependabot on PyPI packages
+
+A Dependabot merge to main of a package published to PyPI triggers the publish workflow. If the version has
+not changed, PyPI rejects the upload (HTTP 400, file exists) and main goes red. So every PyPI package
+that uses Dependabot must raise its patch version (0.0.1) on each Dependabot pull request:
+
+- Copy `assets/bump_version.py` to `.github/scripts/bump_version.py` and
+  `assets/dependabot-version-bump.yml` to `.github/workflows/dependabot-version-bump.yml`.
+- The workflow runs only for `dependabot[bot]`, runs the script from the base branch (never code from the
+  Dependabot branch), and pushes the bump to the Dependabot branch. The script changes the version in
+  `pyproject.toml`, `setup.py` and the package `__init__.py`, and any test asserting `__version__`. It
+  stops with an error if those places disagree, and does nothing if the version has already moved.
+- Dependabot branches keep their `dependabot/...` names; the "branch named after the version" rule is for
+  branches you create.
+- A push made with the workflow's token does not re-run CI on the bump commit. That is acceptable for a
+  version-only change.
+- Adding this to a package is itself a release: bump the version with the script on the branch that adds it.
+
 ## Committing
 
 - Check `git branch --show-current` (in a CI/CD repo it must not be main - rule 1) and `git status` first.
