@@ -1,0 +1,22 @@
+# Project documentation site. Blue creates this at the project root as its first act, before the kickoff interview, and keeps `nav` current.
+# The site reads straight from .project_management/, so every artefact the squad writes is browsable as it changes.
+# View it: run `mkdocs serve` in the project root and open http://127.0.0.1:8000. It reloads on every change.
+site_name: <project name>
+docs_dir: .project_management
+site_dir: site
+
+theme:
+  name: readthedocs
+
+markdown_extensions:
+  - tables
+  - toc:
+      permalink: true
+
+# MkDocs only treats index.md as the home page, so Blue creates .project_management/index.md from templates/index.md.
+# It forwards straight to Status, so the site opens on the status page instead of a 404.
+# Add a nav entry only once its file exists, and remove entries for files that no longer exist, so the site builds
+# without warnings. Archived issues stay out of the nav.
+nav:
+  - Status: status.md
+  - Brief: brief.md
