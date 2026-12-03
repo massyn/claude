@@ -242,8 +242,8 @@ reaches git by accident:
   - secrets in `etc/` or any other committed config. Say that rotating them is the user's job.
 
   `/massyn:housekeeping` runs the same check deliberately (see `references/housekeeping.md`).
-- This is the local layout. On a flask-deploy server the app's environment stays at `venv/` and
-  stateful data at `/data/<slug>/`, as `flask/references/deploy.md` describes.
+- This is the local layout. On a flask-deploy server the app's environment is also at `.venv/` (in
+  `/opt/<slug>/`) and stateful data at `/data/<slug>/`, as `flask/references/deploy.md` describes.
 
 ## Pushing
 

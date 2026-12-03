@@ -12,10 +12,10 @@ server; the server never pulls from GitHub, so private repos need no token there
 |-------------|--------|
 | `run.py` at repo root | Exposes module-level `app`; Gunicorn runs `run:app` - filename and variable name are fixed |
 | `requirements.txt` at repo root | Must list `gunicorn` |
-| `.gitignore` | Must exclude `venv/`, `gunicorn_config.py`, `.env`, `.env_dev` |
+| `.gitignore` | Must exclude `.venv/`, `gunicorn_config.py`, `.env`, `.env_dev` |
 | `DATABASE_URL` | For SQLite in production must point to `/data/<slug>/app.db` so it survives redeploys |
 
-`gunicorn_config.py` and `venv/` are generated on the server on every deploy - never commit them.
+`gunicorn_config.py` and `.venv/` are generated on the server on every deploy - never commit them.
 
 ### `run.py`
 
@@ -77,7 +77,7 @@ secret values). Set `FLASK_DEBUG=True`. Do not set `FORCE_HTTPS` locally.
 
 | Path | Purpose |
 |------|---------|
-| `/opt/<slug>/` | App code unpacked from the deploy archive - disposable; `venv/` and `.env` are kept across deploys |
+| `/opt/<slug>/` | App code unpacked from the deploy archive - disposable; `.venv/` and `.env` are kept across deploys |
 | `/data/<slug>/` | Stateful data: SQLite databases, TLS certs - **backed up to S3** |
 | `/var/log/<slug>/` | `access.log`, `error.log` (Gunicorn), `nginx.access.log`, `nginx.error.log` |
 
@@ -171,8 +171,9 @@ jobs:
         run: ssh external-machine "curl -fsSL https://raw.githubusercontent.com/massyn/flask-deploy/main/deploy.sh | sudo bash -s -- --slug ${{ env.SLUG }} --domain \"${{ env.HOSTS }}\" --source /tmp/${{ env.SLUG }}.tar.gz --ssl --cloudflare --env /tmp/${{ env.SLUG }}.env"
 ```
 
-- `git archive` packages committed files only, so `.git`, `venv/` and `.env` never ship. Each deploy
-  replaces everything in `/opt/<slug>/` except `venv/` and `.env`.
+- `git archive` packages committed files only, so `.git`, `.venv/` and `.env` never ship. Each deploy
+  replaces everything in `/opt/<slug>/` except `.venv/` and `.env`. An old `venv/` left by an earlier
+  deploy is removed and the environment rebuilt as `.venv/`.
 - The first `.env` line uses `>` so each run starts clean; every other line appends with `>>`.
 - `APP_HOSTNAME` is derived from `HOSTS` - `tr` turns the space-separated list into the comma-separated
   allow-list `config.py` expects. Writing `APP_HOSTNAME=${{ env.HOSTS }}` directly breaks multi-host apps.
