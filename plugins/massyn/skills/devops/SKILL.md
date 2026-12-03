@@ -1,6 +1,6 @@
 ---
 name: devops
-description: Git and GitHub workflow - syncing with the remote before work starts, LF line endings, working directly on main in repos with no CI/CD, working branches and pull requests in repos with CI/CD (named after the next PyPI version for packages), staging, commits, pushes and version bumps, with hard limits on main/master in CI/CD repos and on PR approval. Use before running ANY git command that changes state (add, commit, push, merge, rebase, reset, tag, stash, checkout of files), before creating or updating a pull request, and whenever the user asks to commit, save, push, branch, release, publish, bump a version or "ship" work. Also use whenever creating or editing a GitHub Actions workflow (CI/CD, build, deploy, publish), whose actions and tool versions must be current, and whenever the user asks for repo housekeeping (open PRs, security alerts, issue triage).
+description: Git and GitHub workflow - syncing with the remote before work starts, LF line endings, working directly on main in repos with no CI/CD, working branches and pull requests in repos with CI/CD (named after the next PyPI version for packages), staging, commits, pushes and version bumps, with hard limits on main/master in CI/CD repos and on PR approval. Use before running ANY git command that changes state (add, commit, push, merge, rebase, reset, tag, stash, checkout of files), before creating or updating a pull request, and whenever the user asks to commit, save, push, branch, release, publish, bump a version or "ship" work. Also use whenever creating or editing a GitHub Actions workflow (CI/CD, build, deploy, publish), whose actions and tool versions must be current, and whenever the user asks for repo housekeeping (open PRs, security alerts, issue triage), or you spot open Dependabot alerts (upgrade by default).
 ---
 
 # Git workflow
@@ -147,6 +147,28 @@ that uses Dependabot must raise its patch version (0.0.1) on each Dependabot pul
 - A push made with the workflow's token does not re-run CI on the bump commit. That is acceptable for a
   version-only change.
 - Adding this to a package is itself a release: bump the version with the script on the branch that adds it.
+
+### Dependabot alerts - fix them
+
+We stay compliant, so **upgrade is the default**. Whenever you spot open Dependabot alerts (GitHub prints
+"found N vulnerabilities" after a push, or you see them while working in a repo), deal with them without
+waiting to be asked:
+
+```bash
+gh api "repos/{owner}/{repo}/dependabot/alerts?state=open" --jq '.[] | [.number,.security_vulnerability.severity,.dependency.package.name,.dependency.manifest_path,(.security_vulnerability.first_patched_version.identifier // "none"),.security_advisory.summary] | @tsv'
+```
+
+- Raise each vulnerable pin to the first patched version or later, in the manifest the alert names
+  (`requirements.txt`, `pyproject.toml`, `package.json`). One commit covers every alert in the repo.
+- **The only exception:** the project `CLAUDE.md` explicitly says not to upgrade that specific package.
+  Skip just that package, say so in the summary and list its alerts as still open. Silence in `CLAUDE.md`
+  is not an exception, and neither is a risk of breakage you merely suspect.
+- Check the new pins resolve together (`pip install --dry-run -r requirements.txt`) and run the project's
+  tests before committing. If an upgrade breaks something, or no patched version exists, stop and tell the
+  user instead of leaving the pin as it was without a word.
+- Commit and push through the normal workflow for the repo (main in a direct repo, a working branch and PR
+  in a CI/CD repo). Never dismiss, close or reopen an alert; that is the user's call.
+- A package published to PyPI is a release: bump its version as in "Choosing the version".
 
 ## Committing
 

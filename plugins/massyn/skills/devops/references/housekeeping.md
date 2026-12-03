@@ -78,7 +78,9 @@ gh api "repos/{owner}/{repo}/secret-scanning/alerts?state=open" --paginate
 - Order by severity: secret alerts first, then critical, high, medium, low.
 - For each actionable alert, state the fix and end with **"Shall I fix it?"**:
   - **Dependabot:** the version bump that clears it. If a Dependabot PR already does that, point to
-    the PR instead.
+    the PR instead. Otherwise the default is to upgrade without asking, as the "Dependabot alerts - fix
+    them" section of `SKILL.md` sets out, unless the project `CLAUDE.md` says not to upgrade that
+    package.
   - **Code scanning:** the code change, with file and line.
   - **Secret scanning:** rotating the secret is the user's job, so say so. The offer only covers
     removing it from the code.
