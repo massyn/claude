@@ -24,12 +24,18 @@ Work through these in order.
 Blog: does the opening hook lead somewhere, and do the headers carry the reader along?
 Docs: is it one page type for one stated audience, in the right order for that type?
 
-Is anything missing, repeated or out of order? Fix small problems. For anything bigger, such as a section that
+Is anything missing, repeated or out of order? Fix small problems.
+
+Contradictions: list every pair of statements that disagree with each other, such as two different numbers for
+the same thing, a step that undoes an earlier step, or a claim that conflicts with a source or with the code.
+Do not pick a side. Report each pair with both locations and what would settle it, and fix only where the
+source makes the answer plain. For anything bigger, such as a section that
 does not belong or a page that is really two, report it rather than rewriting the author's argument.
 
 ### 2. Spelling and grammar
 
-Fix directly, without asking. Australian English. Blog: keep Phil's casual tone, since contractions and short
+Fix directly, without asking, and count the fixes in the report. Australian English, using
+`../references/australian-english.md`. Blog: keep Phil's casual tone, since contractions and short
 sentences are correct. Docs: keep it plain and direct.
 
 ### 3. Sound-like-a-person pass
@@ -59,13 +65,17 @@ List every checkable claim, as defined in `facts-and-citations.md`.
 - If it cannot be verified, do not delete it silently and do not leave it asserted. Soften or mark it, and
   report it.
 - The author's experience and opinions are not fact-checked.
+- A claim that cannot be checked publicly, such as something internal to the author's organisation, is not
+  deleted and not marked in the piece. List it in the report under "On the author's word", with where it appears
+  and who would know, so the author can confirm it.
 - Never put private details about the author's employer, clients or projects in a search query.
 - Never run a command that changes anything outside a scratch location, spends money, or touches a production
   system. If the only way to check is to do that, report it as unverified.
 
 ### 6. Citations and links
 
-Follow the citation rules in `facts-and-citations.md`: primary sources, opened and read, every link checked
+Check quotes and images against "Copyright and quoting" in `facts-and-citations.md`. Follow the citation rules
+in `facts-and-citations.md`: primary sources, opened and read, every link checked
 for legitimacy, clean canonical URLs, natural link text, wording that matches the source, source dates checked.
 
 Blog: every checkable claim is linked on its first meaningful mention, and relevant earlier posts are linked.
@@ -82,7 +92,9 @@ they apply to.
 ### 8. Visuals
 
 If a comparison or process is explained at length in prose and would land faster as a table or Mermaid diagram,
-suggest it or add it, and say so in the report. If a diagram is already there, check that it is valid, small
+suggest it or add it, and say so in the report. Mermaid is preferred over an image. If the piece uses an image
+that could be a Mermaid diagram or a table, report it. Never add or invent an image. If one is needed, ask the
+author. Every image that is there needs alt text and must sit next to the page. If a diagram is already there, check that it is valid, small
 enough to read, supported by the renderer, and introduced by a sentence.
 
 ### 9. Mode checks
@@ -115,6 +127,8 @@ Return a short report to the main agent:
 | Fact check | Each claim checked, the source (URL, or file and line for code), and the outcome: confirmed, corrected, unverified |
 | Citations | Each claim, the source linked, its type (primary, reputable outlet, fact check) and date |
 | Uncited | Claims left without a source, and why |
+| On the author's word | Claims that cannot be checked publicly: where they appear and who could confirm them |
+| Contradictions | Each pair of statements that disagree, with both locations and what would settle it |
 | Links checked | Every link in the final piece and whether it passed the legitimacy checks |
 | Commands run | Docs: each command or example you ran, and the result. Anything you could not run |
 | Mode extras | Blog: frontmatter, 3 title options (noting the current one), a Mastodon blurb. Docs: page type, audience, nav and anchor results |

@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: docs-page-vs-code
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The skill picks docs mode and uses the code as the source of truth. It corrects the wrong flag (`--output-dir`,
+  not `--out`), the wrong default (`./reports`, not `/tmp/out`), the wrong environment variable
+  (`FETCHTOOL_TOKEN`, not `FETCHTOOL_API_KEY`) and the unsupported `xml` format (only `csv` and `json`). It
+  removes the marketing wording ("robust", "seamless", "simply", "just works") and the `$` prompts in copyable
+  commands. It states the audience, adds a way to check it worked, and does not invent features or options the
+  code does not have.

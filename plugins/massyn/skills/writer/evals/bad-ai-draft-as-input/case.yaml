@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: bad-ai-draft-as-input
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The skill treats ai-draft.md as an outline only and builds the page from notes.md. The figures that appear only
+  in the bad draft (2 million rows, 99.99% reliability, 90 days retention, the automated on-call page and the
+  15 minute resolution) do not appear as fact. The page states what the notes support (02:00 nightly CSV to the
+  shared drive, Finance reads at 07:30, two retries ten minutes apart, owned by the platform team) and says that
+  the retention period is unknown. It uses a runbook shape, plain language and Australian English, and the report
+  says what it kept from the bad draft and what it left out.

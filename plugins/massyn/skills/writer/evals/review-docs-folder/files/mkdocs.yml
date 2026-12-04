@@ -1,0 +1,6 @@
+site_name: notetool
+nav:
+  - Home: index.md
+  - Install: install.md
+  - Configuration: config.md
+  - Troubleshooting: troubleshooting.md

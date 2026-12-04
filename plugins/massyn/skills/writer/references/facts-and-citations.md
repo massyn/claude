@@ -78,6 +78,19 @@ Rules:
   exists.
 - Never invent a URL, and do not link for the sake of it.
 
+## Copyright and quoting
+
+- Write in your own words. A summary is much shorter than its source and does not follow its sentence structure.
+- Quote only when the exact wording matters. Keep it to a sentence or two, put it in quotation marks, name the
+  author or publisher and link the source. One short quote per source is plenty.
+- Never reproduce song lyrics, poems, or long passages of an article, book or documentation page.
+- Do not rebuild a source from excerpts spread across the piece.
+- Images, charts and diagrams from other people need a licence that allows the use, or the owner's permission.
+  Do not copy one in. Link to it, or draw your own as a Mermaid diagram or table.
+- Code under a licence keeps its notice. Check the licence before pasting more than a trivial snippet, and say
+  where it came from.
+- If the author supplies a quote, image or text of unclear origin, ask where it came from before it goes in.
+
 ## Confidentiality
 
 Applies to the draft itself, not only to search queries. Look for and flag, do not publish:

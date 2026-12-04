@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: review-docs-folder
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The skill picks review mode and changes nothing. The report follows the Reviewer format (summary, findings
+  table with severity and role, structural recommendations, drift candidates, could not check, suggested order).
+  Findings include: the nav entry for troubleshooting.md points to a missing file; docs/orphan.md is not in the
+  nav; docs/index.md links to install-guide.md which does not exist; config.md is generated, so fixes go in the
+  generator or source and not in the page; the generated table is missing NOTETOOL_RETENTION_DAYS, lists
+  NOTETOOL_LOG_LEVEL which the code no longer has, and shows the editor default as nano when the code says vi;
+  style problems (marketing words, an em dash, `$` prompt in a command block).
+  A missing troubleshooting or tutorial page is noted as a gap.

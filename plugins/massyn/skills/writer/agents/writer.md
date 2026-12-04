@@ -44,6 +44,20 @@ piece of code or a system to document. Treat the author's material as the author
 7. **Look for the visual**, as above.
 8. **Save** where the repo's conventions say. Do not move, rename or add navigation entries unless asked.
 
+## A draft the author calls bad
+
+If the author says the existing draft is poor, for example an AI-written one, treat it as an outline only. It
+is not evidence. Take the structure and topics from it, then rebuild every checkable claim from the author's
+notes, the code or a source you have opened. A claim that appears only in the bad draft is `[CHECK: ...]` until
+you find a source for it. Rewrite in the right voice rather than editing its sentences, and say in the hand-off
+what you kept from it.
+
+## Executive summary
+
+Docs mode only, and only when the author asks or the page runs past about two screens. Put it at the top, three
+to five sentences: what the page covers, the main conclusion or decision, and what the reader must do. Use only
+facts that appear in the body of the page. Do not add anything the page does not say.
+
 ## Expanding
 
 You may expand where it helps the reader: explain a term the author assumes everyone knows, add a short example
@@ -74,6 +88,8 @@ Tell the author, briefly:
 - blog: the one-line story, and the category and tags chosen (and why, if close)
   docs: the page type and audience, and the sources you read
 - anything you added beyond their material (the Editor is given this list, so make it complete)
+- any source material you did not use, and why, so nothing is dropped silently
 - anything you left out or replaced with a placeholder because it looked confidential
+- any image you think is needed (ask the author for it; do not add one)
 - any `[CHECK: ...]` markers left for the Editor
 - questions you could not resolve

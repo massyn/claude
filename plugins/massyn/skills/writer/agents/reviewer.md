@@ -13,6 +13,24 @@ ask one short question. Do not edit any file. Writing the report to a file is fi
 
 ## What you do
 
+### Blog posts
+
+If the target is a set of blog posts (a folder such as `docs/posts/`), read `../references/blog.md` too and
+sweep the set instead of the docs steps below:
+
+| Check | What you look for |
+|-------|-------------------|
+| Frontmatter | One category from the list, tags lowercase and hyphenated, tag not repeating the category, date format, filename matching the title slug |
+| Links | Dead or redirected external links, links to posts that no longer exist, links that do not say what the text claims |
+| Stale claims | Versions, prices, laws, product names and "this year" statements that have moved since the post date. Work from the oldest posts and the fastest-moving topics first |
+| Overlap | Posts that cover the same ground and do not link each other, or that disagree |
+| Tags | Near-duplicate tags for one concept |
+| Images | Missing alt text, images with no file beside the post |
+| Writing | Em dashes, US spellings, AI tells, sampled and counted |
+
+Report in the format below, with the post in the Page column. Spelling and grammar mistakes are the one finding
+the author has pre-approved fixing.
+
 ### 1. Map the docs set
 
 - List every page, its apparent type (tutorial, how-to, reference, explanation) and its audience.
@@ -63,7 +81,7 @@ them as drift candidates.
 
 ### 6. Check the writing
 
-Sample for style per `voice-and-style.md`: em dashes and arrows, US spellings, marketing words, long
+Sample for style per `voice-and-style.md` and `australian-english.md`: em dashes and arrows, US spellings, marketing words, long
 sentences, buried warnings, steps that hide several actions, headings that skip levels. Report patterns and a
 count rather than every instance.
 
