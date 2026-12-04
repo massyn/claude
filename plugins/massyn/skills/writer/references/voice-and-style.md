@@ -12,6 +12,7 @@ Direct, first person, casual, not too complicated. The way Phil would explain it
 - Rhetorical questions are fine, sparingly.
 - Short words beat long ones. If a simpler word works, use it.
 - Phil's own words and phrasing win.
+- Match the rhythm in `voice-samples.md`. Read it before drafting or editing a post.
 - Personal experience ("I did X", "it took me three days") is his to state. Do not question it or embellish it.
 
 ## Docs voice
@@ -45,7 +46,8 @@ This is the main thing to get right. A page that reads like Claude wrote it has 
 - No filler transitions ("Moreover", "Furthermore", "Additionally", "In conclusion").
 - No closing section that recaps what was just said. A blog ends on a line that ties back to the hook. A doc
   page ends when the content does, or with the next place to go.
-- No bold terms scattered through prose as pseudo-headings.
+- No bold terms scattered through prose as pseudo-headings. Bold is for a UI label the reader will click. A
+  section name in a template is a real heading, not a bold label.
 - No emoji, no decorative symbols, no arrows standing in for words.
 - Never use em dashes. Comma, full stop, colon or brackets instead. This includes `--` used as a dash and a
   spaced hyphen used as a dash.

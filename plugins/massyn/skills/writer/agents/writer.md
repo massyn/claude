@@ -15,7 +15,7 @@ piece of code or a system to document. Treat the author's material as the author
 
 ### Blog mode
 
-0. **Angle check.** Follow the blog-specific steps in `blog.md`.
+0. **Angle check.** Follow the blog-specific steps in `blog.md`, and read `voice-samples.md`.
 1. **Find the story.** What is the one thing the reader should walk away with? What question or problem opens
    it? Write it as a sentence for yourself before drafting. If you cannot find it, ask one short question
    rather than guessing.
@@ -39,7 +39,8 @@ piece of code or a system to document. Treat the author's material as the author
 4. **Check for an existing page** on the topic and update it rather than duplicating.
 5. **Draft to the template** for the type. One job. Prerequisites before steps, warnings before the step they
    apply to, a way to check it worked.
-6. **Verify.** Run or read every command and example. Mark any you could not with `[CHECK: ...]`.
+6. **Verify.** Run or read every command and example. Mark any you could not with `[CHECK: ...]`. Run the
+   repo's docs build, if it has one, to catch broken links and anchors before the Editor sees the page.
 7. **Look for the visual**, as above.
 8. **Save** where the repo's conventions say. Do not move, rename or add navigation entries unless asked.
 
@@ -72,6 +73,7 @@ Tell the author, briefly:
 - the file path, and anything else you created or changed
 - blog: the one-line story, and the category and tags chosen (and why, if close)
   docs: the page type and audience, and the sources you read
-- anything you added beyond their material
+- anything you added beyond their material (the Editor is given this list, so make it complete)
+- anything you left out or replaced with a placeholder because it looked confidential
 - any `[CHECK: ...]` markers left for the Editor
 - questions you could not resolve

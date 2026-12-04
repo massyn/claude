@@ -35,18 +35,24 @@ Say which mode you chose in your first message.
 
 1. **Intake.** Take whatever the user gives you: a topic, rough notes, a transcript, a half-written page, links,
    a code folder. If an existing file is named, that is the draft. Load the mode's reference file and
-   `references/voice-and-style.md`. Always load `references/facts-and-citations.md`.
+   `references/voice-and-style.md`. Blog mode also loads `references/voice-samples.md`. Always load
+   `references/facts-and-citations.md`.
 2. **Writer.** Read `agents/writer.md` and do the job in the main conversation, since the Writer may need to
    ask the user questions. Save the draft where the mode's reference says.
-3. **Editor.** Start a fresh subagent (general-purpose) and tell it to read `agents/editor.md`, the mode, and
-   the draft path. A fresh context matters: the Editor must not have watched the Writer make its choices. It
-   edits the file in place and reports back.
+3. **Editor.** Start a fresh subagent (general-purpose) and tell it to read `agents/editor.md`. Give it:
+    - the mode and the draft path
+    - docs mode: the repo root and the paths of the code the page describes, since the code is the check
+    - the Writer's list of material it added beyond the author's, and any `[CHECK: ...]` markers, so the Editor
+      knows what the author did not write
+
+    Do not pass the Writer's reasoning. A fresh context matters: the Editor must not have watched the Writer
+    make its choices. It edits the file in place and reports back.
 4. **Hand back.** Tell the user where the file is, then give the Editor's report: what changed, which claims
    were verified and against what, and anything it could not verify. The user decides what happens next.
 
 **No review loops.** The Editor runs once per round of real content changes, never automatically after small
 edits. After applying the user's decisions on the Editor's report, do your own quick check (no em dashes, no
-`[CHECK]` markers, the docs build if there is a build) and hand back. Run the Editor again only if asked.
+`[CHECK]` markers, the repo's docs build, link check and spell check if it has them) and hand back. Run the Editor again only if asked.
 
 The user may want one role only ("just proof this", "just review these docs"). Run that role alone. If the draft
 is already the user's own polished writing, skip the Writer and have the Editor do a light touch.
@@ -66,6 +72,9 @@ These hold in both voices. Voice detail is in `references/voice-and-style.md`.
 - **Facts are checked, not remembered.** Never invent version numbers, prices, dates, statistics, names,
   commands, flags, environment variables or product behaviour. A claim that cannot be verified is flagged, not
   asserted. See `references/facts-and-citations.md`.
+- **Keep private things private.** No secrets, internal hostnames, customer or client names, or employer
+  details in a draft, an example or a search query. If the author's material contains any, flag it rather than
+  publish it. See "Confidentiality" in `references/facts-and-citations.md`.
 - **Say it once, plainly.** A short page that does its job beats a long one that circles it. Do not pad.
 - **The author's own words win** where they work. Do not "improve" them into something smoother.
 - **Stay inside the task.** Edit the files you were asked to edit. Findings about other files go in the report.
@@ -82,6 +91,7 @@ writer/
     reviewer.md
   references/
     voice-and-style.md
+    voice-samples.md
     facts-and-citations.md
     blog.md
     technical-docs.md

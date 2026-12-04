@@ -53,7 +53,15 @@ them as drift candidates.
 - External links: fetch and check legitimacy as in `facts-and-citations.md`. Report failures.
 - Never run anything that changes a system outside a scratch location, spends money or touches production.
 
-### 5. Check the writing
+### 5. Run the repo's checks and look for leaks
+
+- Run the repo's docs build, link checker and spell check where they exist (see "Automated checks" in
+  `facts-and-citations.md`) and include the results. Note which tools are missing.
+- Scan for the items in "Confidentiality" in the same file: secrets, internal hostnames and identifiers, and
+  names of an employer, clients or colleagues. A secret on a published page is a **wrong** finding and the
+  author must rotate it. Say that in the finding.
+
+### 6. Check the writing
 
 Sample for style per `voice-and-style.md`: em dashes and arrows, US spellings, marketing words, long
 sentences, buried warnings, steps that hide several actions, headings that skip levels. Report patterns and a
