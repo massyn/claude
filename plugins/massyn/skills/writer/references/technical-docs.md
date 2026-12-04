@@ -80,9 +80,9 @@ For pages that tell someone how to provision access or configure a system they d
 - Say what the access is for and that it is least privilege (read-only wherever the vendor allows). Name the
   identity consistently across pages so an auditor can recognise it.
 - Numbered steps through the console, naming each menu and button as it appears.
-- A **Record the credentials** table mapping each value to the config key and the environment variable it
-  becomes, so there is no translation step.
-- A **Check it worked** step: a command that proves the credential reads what it should.
+- A "Record the credentials" section with a table mapping each value to the config key and the environment
+  variable it becomes, so there is no translation step.
+- A "Check it worked" section: a command that proves the credential reads what it should.
 - Common failures (401, 403, expired token, wrong region or tenant) in a symptom, cause, fix table.
 - Where the vendor has no read-only option, say so.
 - Link the vendor's own doc for the same task and state when the steps were last verified. See "Vendor console
@@ -144,3 +144,6 @@ For pages that tell someone how to provision access or configure a system they d
 - Steps are numbered, imperative and in the order they must happen. Each has one action.
 - Style per `voice-and-style.md`: no em dashes or arrows, Australian English, no marketing words.
 - Staleness: version numbers, dates, vendor UI names. Check them against the current source.
+- Confidentiality: no real secret, internal hostname, tenant ID or customer name in an example.
+- Automated checks: run the repo's docs build, link check and spell check if it has them, per "Automated
+  checks" in `facts-and-citations.md`.

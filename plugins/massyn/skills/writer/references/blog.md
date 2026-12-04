@@ -72,7 +72,9 @@ post unless Phil asks.
 - **Angle check.** Ask "why would someone read this now?" and write the answer as one sentence. Search
   `docs/posts/` (titles, tags, key terms) for overlap: link earlier posts where they help, and do not repeat
   them. If the topic ties to something current, note it for the Editor to source. Do not assert it yourself.
-- Skim 2 or 3 recent posts for tone before drafting.
+- Read `voice-samples.md`, then skim 2 or 3 recent posts for tone before drafting.
+- Keep client, employer and colleague details out of the post unless Phil says they are public. Flag anything
+  that looks like it belongs to someone else.
 - Choose the frontmatter and state the choices in the hand-off.
 
 ## Blog-specific Editor steps

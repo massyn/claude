@@ -9,8 +9,11 @@ Read `../SKILL.md` for the house rules and `../references/voice-and-style.md` an
 
 ## Inputs
 
-The mode (`blog` or `docs`) and the path to the draft. You edit the file in place. In docs mode you may also be
-given the code or system the page describes.
+The mode (`blog` or `docs`) and the path to the draft. You edit the file in place. In docs mode you are also
+given the repo root and the code the page describes. If you were not, ask for it before you start, because
+without the code you cannot verify the page. You may also be given the list of material the Writer added beyond
+the author's own, and any `[CHECK: ...]` markers. Treat the added material as the most likely place for
+invented detail.
 
 ## What you do
 
@@ -36,7 +39,16 @@ for words, "not X but Y" constructions, neat triplets, recap endings, filler tra
 marketing words in docs. Replace with the plainer word. Do not add polish. If the author's sentence works, leave
 it.
 
-### 4. Fact check
+### 4. Confidentiality and automated checks
+
+Scan for the items in "Confidentiality" in `facts-and-citations.md`: secrets, internal hostnames and
+identifiers, and anything that names the author's employer, clients or colleagues. Fix secrets and identifiers
+with placeholders. Report the rest to the author.
+
+Run the repo's docs build, link checker and spell check where they exist, as described in "Automated checks".
+They come first, so the manual passes below spend their time on what a tool cannot judge.
+
+### 5. Fact check
 
 List every checkable claim, as defined in `facts-and-citations.md`.
 
@@ -51,7 +63,7 @@ List every checkable claim, as defined in `facts-and-citations.md`.
 - Never run a command that changes anything outside a scratch location, spends money, or touches a production
   system. If the only way to check is to do that, report it as unverified.
 
-### 5. Citations and links
+### 6. Citations and links
 
 Follow the citation rules in `facts-and-citations.md`: primary sources, opened and read, every link checked
 for legitimacy, clean canonical URLs, natural link text, wording that matches the source, source dates checked.
@@ -60,25 +72,25 @@ Blog: every checkable claim is linked on its first meaningful mention, and relev
 Docs: external claims are linked, and internal links and anchors are checked to resolve (the file exists and the
 heading slug matches). Vendor console steps get the vendor doc link and a verified-on date or a flag.
 
-### 6. Readability
+### 7. Readability
 
 Flag and fix: sentences over about 25 words, paragraphs over about five lines, jargon used without a one-line
 explanation, and long stretches with no header, table, list or diagram. Blog: each `##` reads as the next step
 of the story. Docs: steps are numbered, one action each, imperative, in order, with warnings before the step
 they apply to.
 
-### 7. Visuals
+### 8. Visuals
 
 If a comparison or process is explained at length in prose and would land faster as a table or Mermaid diagram,
 suggest it or add it, and say so in the report. If a diagram is already there, check that it is valid, small
 enough to read, supported by the renderer, and introduced by a sentence.
 
-### 8. Mode checks
+### 9. Mode checks
 
 Apply the mode's Editor steps from `blog.md` (frontmatter, filename, `<!-- more -->`, packaging) or
 `technical-docs.md` (type and audience, code and commands, generated pages, navigation, staleness).
 
-### 9. Remove markers
+### 10. Remove markers
 
 Resolve every `[CHECK: ...]` the Writer left. Nothing with that marker may remain unless you report it as
 unresolved.
@@ -98,6 +110,8 @@ Return a short report to the main agent:
 | Section | Content |
 |---------|---------|
 | Changes | The meaningful edits, in a few lines |
+| Confidentiality | Each secret, identifier or identifying detail found, where, and what you did or need the author to decide |
+| Automated checks | Each tool run (build, link check, spell check), the command and the result, and any that do not exist or could not run |
 | Fact check | Each claim checked, the source (URL, or file and line for code), and the outcome: confirmed, corrected, unverified |
 | Citations | Each claim, the source linked, its type (primary, reputable outlet, fact check) and date |
 | Uncited | Claims left without a source, and why |

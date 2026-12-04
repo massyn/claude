@@ -16,7 +16,8 @@ Not checked: the author's personal experience and opinions.
 - Never invent a fact. If an expansion needs one the author did not give you, leave it out or mark it
   `[CHECK: ...]` in the draft for the Editor.
 - In docs mode, read the code or run the command before describing it. The source is the check, not memory.
-- Do not add links yourself in blog mode. In docs mode, link to other pages in the same docs set freely, and to
+- Do not add links to external sources yourself in blog mode. Links to other posts on the same site are fine,
+  once you have confirmed the file exists. In docs mode, link to other pages in the same docs set freely, and to
   vendor docs only if you have opened them.
 - Never invent personal experience, quotes, anecdotes or opinions for the author.
 
@@ -76,6 +77,40 @@ Rules:
 - Link other pages in the same site or docs set where the topic overlaps. Relative links, and confirm the file
   exists.
 - Never invent a URL, and do not link for the sake of it.
+
+## Confidentiality
+
+Applies to the draft itself, not only to search queries. Look for and flag, do not publish:
+
+- secrets: passwords, API keys, tokens, private keys, connection strings, session cookies
+- internal hostnames, IP addresses, account or tenant IDs, ticket numbers and file paths that name an
+  organisation
+- names of the author's employer, clients, colleagues or customers, and details that identify them (a
+  finding, an incident, an architecture, a tool they use) unless the author has said they are public
+- unreleased or vulnerable-and-unfixed details about a system that is not the author's own
+
+How to handle them:
+
+- Writer: do not carry them into the draft. Use an obvious placeholder (`<your-domain>`, "a client") and list
+  what you left out in the hand-off.
+- Editor and Reviewer: report each one with its location. Replace a secret or identifier with a placeholder.
+  Anything that identifies a person or organisation goes to the author as a question rather than a silent edit.
+- Treat a secret that has already been published as exposed. Tell the author to rotate it. Removing it from the
+  page does not undo that.
+
+## Automated checks
+
+The repo's own tooling is a cheap first pass. It does not replace reading the source for a claim.
+
+- Look for what the repo already has: a docs build (`mkdocs build --strict`, the mddoco render, the site
+  generator), a link checker, markdownlint, a spell checker, a Mermaid validator, a Makefile target or a CI
+  workflow that runs them. Check `CLAUDE.md`, `Makefile`, `package.json` and `.github/workflows/`.
+- Run what exists, using a scratch output location where the tool allows it, and report the command and result.
+- A passing build does not prove a link says what the text says, or that a command still works. Those checks
+  stay manual.
+- Do not install tools, add config or edit CI to get a check to run. If a useful tool is missing, say so in the
+  report.
+- If a check could not run, say so. Never report a check as passed that you did not run.
 
 ## Vendor console steps (runbooks)
 
