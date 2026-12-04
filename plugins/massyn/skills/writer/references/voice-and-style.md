@@ -51,7 +51,7 @@ This is the main thing to get right. A page that reads like Claude wrote it has 
 - No emoji, no decorative symbols, no arrows standing in for words.
 - Never use em dashes. Comma, full stop, colon or brackets instead. This includes `--` used as a dash and a
   spaced hyphen used as a dash.
-- Australian English spelling.
+- Australian English spelling, per `australian-english.md`.
 
 When in doubt, use the shorter, plainer word.
 
@@ -86,4 +86,9 @@ Rules:
 - Keep diagrams small: fewer than about 10 nodes. If it needs more, split it.
 - Mermaid goes in a fenced block tagged `mermaid`. Check that the target site or renderer supports it first.
 - Do not force a visual in where prose is clearer.
+- Prefer a Mermaid diagram or a table over an image. They are text, they diff, they stay current and the
+  author can edit them. Do not reach for a screenshot or a picture to show something Mermaid can draw.
+- If an image is genuinely required, such as a photograph or a screenshot of a real interface, ask the author for
+  it. Never invent a file name or path, and never add a placeholder image.
+- Any image that is in the piece has alt text that says what it shows, and sits next to the page.
 - A directory tree or a text-only block is fine as a plain fenced block with no language, or `text`.

@@ -72,6 +72,83 @@ A README is a front door. Detail goes in the docs and the README links to it.
 |---------|--------------|-----|
 ```
 
+### Tutorial
+
+```markdown
+# <What the reader will build or learn, as a verb phrase>
+
+<One line: who this is for, what they need to know already, and what they will have at the end.>
+
+## What you will need
+
+- <Tool or account, with the version it was tested on>
+
+## Step 1: <Small outcome>
+
+<One path, one action at a time. Show the command and the result the reader should see.>
+
+## Step 2: <Small outcome>
+
+## What you have now
+
+<The result, and one link to the next page. No recap.>
+```
+
+One path only: no options and no theory. Each step ends in something the reader can see. If a step can fail in an
+obvious way, say how it looks and link the troubleshooting page.
+
+### Troubleshooting
+
+```markdown
+# Troubleshooting <thing>
+
+<One line: what this covers and which version.>
+
+## <Symptom, in the words the reader would see or search for>
+
+**Cause:** <what is going on, in one or two sentences>
+
+1. <Fix step.>
+
+Check it worked: <command or visible result.>
+```
+
+One heading per symptom, using the exact error text where there is one, so search finds it. Order by how common
+the problem is. Group by area only when there are more than about ten. Every fix has a check.
+
+### Decision record (ADR)
+
+```markdown
+# <Number>. <Decision, as a short statement>
+
+Date: <YYYY-MM-DD>
+Status: <proposed, accepted, superseded by <number>>
+
+## Context
+
+<The problem and the constraints, in a few sentences.>
+
+## Decision
+
+<What was decided, in the present tense: "We use X".>
+
+## Reasons
+
+<Why, and what it costs.>
+
+## Alternatives rejected
+
+| Option | Why not |
+|--------|---------|
+
+## Revisit when
+
+<What would change the answer.>
+```
+
+Number records in the order made and never reuse a number. A changed decision is a new record that supersedes
+the old one. Do not edit an accepted record except to set its status.
+
 ### Credential and setup runbook (vendor console steps)
 
 For pages that tell someone how to provision access or configure a system they do not own.
@@ -140,6 +217,8 @@ For pages that tell someone how to provision access or configure a system they d
   Run the examples if you can.
 - Generated pages untouched, and any change to a generated page redirected to its source.
 - Links and anchors resolve, the page is in the nav, link labels are honest.
+- Executive summary, if there is one: every figure and claim in it appears in the body of the page, and it adds
+  nothing the body does not say.
 - Warnings sit before the step they apply to.
 - Steps are numbered, imperative and in the order they must happen. Each has one action.
 - Style per `voice-and-style.md`: no em dashes or arrows, Australian English, no marketing words.

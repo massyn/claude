@@ -61,10 +61,27 @@ Tags:
 Date is the publish date as `YYYY-MM-DD`. Use today's date for a new post, and do not change it on an existing
 post unless Phil asks.
 
+## Editing an existing post
+
+Editing a published post is normal, and needs no special approval. Treat it as the draft and run the same
+Editor.
+
+- Spelling, grammar and punctuation mistakes are fixed on sight. Count them in the report.
+- Facts that have gone stale or were wrong are corrected, with the source linked. List each one in the report so
+  Phil can see what changed.
+- Phil's opinions, conclusions, story and personal experience stay as written. Report a concern, do not rewrite
+  it.
+- The date, filename and title do not change unless Phil asks. If the title changes, rename the file in the same
+  step (see "Title and filename").
+- A post written years ago is checked as of today. Say so in the report where a claim is out of date, and fix it
+  or add a short dated note in the prose, as Phil prefers. Ask once, then apply that choice to the rest.
+- Do not add an "Updated" banner or boilerplate unless Phil asks.
+
 ## Files
 
-- Images and downloads sit next to the post in `docs/posts/`. Ask Phil for an image rather than inventing a
-  path.
+- Prefer a Mermaid diagram or table to an image. If an image is required, ask Phil for it. Never invent a path
+  or add a placeholder.
+- Images and downloads Phil supplies sit next to the post in `docs/posts/`, and every image has alt text.
 - Do not touch `mkdocs.yml` or other posts unless asked.
 
 ## Blog-specific Writer steps
