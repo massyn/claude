@@ -1,11 +1,28 @@
 # Housekeeping
 
-A health check of the **current repo only**: bring it up to date, then report on CI, open pull
-requests, security alerts, issues and repository layout. The check itself is read-only. Nothing is written to GitHub and
-nothing is changed locally beyond the sync, until the user says yes to a specific fix. The one exception
-is deleting a leftover `SLACK_WEBHOOK` secret (step 2).
+A health check of the **current repo only**, with one goal: **leave the repo with nothing outstanding.**
+Bring it up to date, then investigate every failure, alert, outdated pin and drift item down to its
+root cause, and work out the fix for each. A finding that is only listed, or a failure that is noted
+without a diagnosis, is an unfinished job.
+
+The investigation is read-only. Nothing is written to GitHub and nothing is changed locally beyond the
+sync, until the user says yes. One yes covers the whole fix bundle (see "When the user says yes"). The one
+exception is deleting a leftover `SLACK_WEBHOOK` secret (step 2).
 
 Run the steps in order, then give one report (see Report).
+
+**Investigate, do not just list.** For every red run, alert, outdated pin or other failure:
+
+- Find the cause. If the logs have expired (`gh run view` returns HTTP 410), use the run's
+  annotations (`gh run view <id>`), the workflow file as it was at that commit (`git show <sha>:<path>`)
+  and `git log` on the workflow to establish what broke and whether the current code still has the
+  problem.
+- Check the finding against the repo's own tooling as well as GitHub's. GitHub's alert lists are not the
+  full picture: run `npm audit` or `pip-audit` locally and include every finding, low severity too.
+- Where a workflow has not run since it was last changed, run its steps locally (lint, test, build) and
+  say which parts only a real run can prove.
+- If something cannot be fixed from the repo (a rotated secret, an expired token, a setting on the
+  provider's side), say exactly what the user must do.
 
 ## 1. Sync
 
@@ -25,7 +42,9 @@ Never delete one on assumption, and leave branches with open, closed-unmerged or
 gh run list --branch main --limit 5 --json workflowName,status,conclusion,createdAt,url
 ```
 
-Report the latest run of each workflow. A failed run on main goes at the top of the report.
+Report the latest run of each workflow. A failed run on main goes at the top of the report, with its
+cause and whether the current workflow still has it. A run that failed under an earlier version of the
+workflow is not closed until the current version has been shown to pass.
 
 Then check that the workflows are up to date. For every `uses: owner/repo@ref` in `.github/workflows/`
 and any version pinned in a step (`wrangler`, `node-version`, `python-version`, `tool@x`):
@@ -36,8 +55,7 @@ gh api repos/<owner>/<repo>/releases/latest -q .tag_name     # latest release of
 ```
 
 List each outdated action or tool with its current and latest version, and the workflow file it is in.
-Note a major-version jump, since its inputs may have changed. Report only; end with **"Shall I fix
-it?"**.
+Note a major-version jump, since its inputs may have changed. They go into the fix bundle.
 
 ### Retire the Slack webhook secret
 
@@ -52,7 +70,7 @@ fi
 
 Say in the report whether it was deleted or was not present. If a workflow still references
 `SLACK_WEBHOOK` (`grep -rn SLACK_WEBHOOK .github/workflows`), report the file as a finding and offer to
-remove the `notify` job ("Shall I fix it?"); a missing secret only produces a warning on the run.
+remove the `notify` job (part of the fix bundle); a missing secret only produces a warning on the run.
 
 ## 3. Open pull requests: report only
 
@@ -63,6 +81,10 @@ gh pr list --state open --json number,title,author,headRefName,createdAt,isDraft
 For each PR: age, draft or not, CI result, review state, merge conflicts. Group Dependabot PRs
 separately. Never approve, merge or comment (rule 3). The most it does is point out a PR that is green
 and waiting for the user.
+
+Open Dependabot version bumps are outstanding work too. The fix bundle applies them on the working
+branch, alongside everything else, so one PR clears them all. Say in the PR body which Dependabot PRs it
+supersedes; closing them stays the user's call.
 
 ## 4. Security alerts: triage, then offer a fix
 
@@ -76,7 +98,8 @@ gh api "repos/{owner}/{repo}/secret-scanning/alerts?state=open" --paginate
   "not enabled", not as a failure. Ignore gh's hint about extra token scopes; the `message` field is
   the real reason.
 - Order by severity: secret alerts first, then critical, high, medium, low.
-- For each actionable alert, state the fix and end with **"Shall I fix it?"**:
+- Add anything the local audit (`npm audit`, `pip-audit`) finds that GitHub's alerts do not list.
+- For each actionable alert, state the fix; it goes into the fix bundle:
   - **Dependabot:** the version bump that clears it. If a Dependabot PR already does that, point to
     the PR instead. Otherwise the default is to upgrade without asking, as the "Dependabot alerts - fix
     them" section of `SKILL.md` sets out, unless the project `CLAUDE.md` says not to upgrade that
@@ -99,7 +122,7 @@ Read each issue (`gh issue view <n>` when the title is not enough) and triage it
 - **Linked PR:** an open PR whose `closingIssuesReferences` includes it.
 - **Stale:** no update in 90 days.
 
-End each issue that could be fixed in this repo with **"Shall I fix it?"**. Write nothing to GitHub:
+Any issue that can be fixed in this repo goes into the fix bundle. Write nothing to GitHub:
 no comments, labels, assignees or closing. Those are visible to others and need explicit
 authorisation for that specific action.
 
@@ -124,7 +147,7 @@ Report:
 - **Secrets in committed config:** keys, tokens or passwords in `etc/` or other committed config files.
   Rotating them is the user's job; the offer only covers moving the value into `.env`.
 
-End each item with **"Shall I fix it?"**. Don't change anything locally until the user says yes.
+Each item goes into the fix bundle. Don't change anything locally until the user says yes.
 
 ## Report
 
@@ -139,14 +162,21 @@ One report in chat, most urgent first:
 7. Repository layout drift
 8. Merged branches that can be deleted
 
-Say "none" for an empty section, and "not enabled" for a security feature that is off. Then stop and
-wait.
+Say "none" for an empty section, and "not enabled" for a security feature that is off. Close with the
+fix bundle: one list of every change that would clear the findings, plus a separate list of anything only
+the user can do. End with a single **"Shall I fix it all?"**, then stop and wait.
 
 ## When the user says yes
 
-Each approved fix goes through the normal workflow: a working branch from an up-to-date main, checks
-run, commit, push. A PR is created only when the user asks for one. A yes covers that fix only, not the
-others in the report.
+A yes to "Shall I fix it all?" covers the whole fix bundle: one working branch from an up-to-date main
+(never several), every fix on it, checks run, commit, push. Open the single PR when the user asks for
+one, and list in its body everything it clears. If the user approves only some items, do only those.
+
+A yes does not cover GitHub writes outside the PR (comments, labels, closing issues or PRs), dismissing
+alerts, triggering a deploy or workflow run, or merging. Each of those needs its own yes.
+
+After the fix, check again: re-run the audit and the local checks, and tell the user what is still open
+and why. Tell the user when the PR is ready for them to approve.
 
 Security scanning of the code itself (Semgrep SAST) is not part of housekeeping. It belongs to the
 `sast` skill.

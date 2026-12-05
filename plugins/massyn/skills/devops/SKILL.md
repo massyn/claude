@@ -1,6 +1,6 @@
 ---
 name: devops
-description: Git and GitHub workflow - syncing with the remote before work starts, LF line endings, working directly on main in repos with no CI/CD, working branches and pull requests in repos with CI/CD (named after the next PyPI version for packages), staging, commits, pushes and version bumps, with hard limits on main/master in CI/CD repos and on PR approval. Use before running ANY git command that changes state (add, commit, push, merge, rebase, reset, tag, stash, checkout of files), before creating or updating a pull request, and whenever the user asks to commit, save, push, branch, release, publish, bump a version or "ship" work. Also use whenever creating or editing a GitHub Actions workflow (CI/CD, build, deploy, publish), whose actions and tool versions must be current, and whenever the user asks for repo housekeeping (open PRs, security alerts, issue triage), or you spot open Dependabot alerts (upgrade by default).
+description: Git and GitHub workflow - syncing with the remote before work starts, LF line endings, working directly on main in repos with no CI/CD, working branches and pull requests in repos with CI/CD (named after the next PyPI version for packages), staging, commits, pushes and version bumps, with hard limits on main/master in CI/CD repos and on PR approval. Use before running ANY git command that changes state (add, commit, push, merge, rebase, reset, tag, stash, checkout of files), before creating or updating a pull request, and whenever the user asks to commit, save, push, branch, release, publish, bump a version or "ship" work. Also use whenever creating or editing a GitHub Actions workflow (CI/CD, build, deploy, publish), whose actions and tool versions must be current, and whenever the user asks for repo housekeeping (failures, open PRs, security alerts, issue triage), or you spot open Dependabot alerts (upgrade by default).
 ---
 
 # Git workflow
@@ -326,10 +326,10 @@ its latest release. Outdated versions break quietly (a stale `wrangler`, a depre
 
 ## Housekeeping
 
-When the user asks for housekeeping (or runs `/massyn:housekeeping`), sync the current repo, then give
-a read-only report on CI on main, open PRs, GitHub security alerts, open issues and repository layout
-drift, offering "Shall I
-fix it?" where a fix applies. The steps and report format are in `references/housekeeping.md`; read it
+When the user asks for housekeeping (or runs `/massyn:housekeeping`), sync the current repo, then
+investigate every failure on CI on main, open PRs, security alerts, open issues and repository layout
+drift to its root cause. The goal is a repo with nothing outstanding: the report ends with one fix bundle
+and a single "Shall I fix it all?", and a yes fixes everything on one working branch and one PR. The steps and report format are in `references/housekeeping.md`; read it
 before starting.
 
 ## After the user merges
