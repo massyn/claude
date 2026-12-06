@@ -80,6 +80,19 @@ tests, and put it all in one pull request. Do not merge it. Fix vulnerable pins 
   so and ask. Never print a token.
 - Where a repo has no static analysis and the user wants some, use the `sast` skill.
 
+### Verify runtime assumptions
+
+When code filters, parses or compares values from an external API or CLI tool, verify what that source
+actually returns before accepting the code as correct. Do not assume the format -- check it:
+
+- Run the actual command or API call and inspect the output.
+- Compare the observed shape against what the code expects (field names, string formats, presence of
+  optional fields).
+- If they differ, fix the code and note the discrepancy in the report.
+
+This applies to any comparison against a string constant (login names, status values, field keys), any
+`.get()` chain on API output, and any filter that could silently match nothing.
+
 ### Meet the standard
 
 Pick the skill an app claims (`flask`, `flask-pwa`, `flask-mcp`, `python`) and check the app against it.
