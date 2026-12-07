@@ -198,6 +198,17 @@ gh api "repos/{owner}/{repo}/dependabot/alerts?state=open" --jq '.[] | [.number,
   (`hooks/block_ai_attribution.py`) that blocks `git commit` and `gh pr create` commands carrying such
   text. It is off unless `CLAUDE_BLOCK_AI_ATTRIBUTION=1` is set in the user's Claude Code `env`. Neither
   is a reason to relax: still write messages without it.
+- **Lint guard (Python repos with ruff/black in CI).** A pre-commit hook catches formatting failures
+  locally before they fail CI. Before the first commit in a Python repo that uses ruff or black in its
+  CI workflow, check and install it if missing:
+
+  ```bash
+  test -f .git/hooks/pre-commit || { cp "<this skill's folder>/assets/pre-commit" .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit; }
+  ```
+
+  The hook runs `ruff check` and `black --check` on staged `.py` files only, and skips silently if
+  either tool is not on PATH. If a different `pre-commit` hook already exists, never overwrite it:
+  tell the user and offer to append the check manually.
 
 ## Line endings - LF everywhere
 

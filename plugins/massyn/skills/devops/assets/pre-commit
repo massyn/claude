@@ -1,0 +1,20 @@
+#!/bin/sh
+# Git pre-commit hook: run ruff and black on staged Python files.
+# Installed by the massyn:devops skill.
+# Only runs the tool if it is on PATH; skips silently if not installed.
+
+files=$(git diff --cached --name-only --diff-filter=ACM | grep '\.py$')
+[ -z "$files" ] && exit 0
+
+if command -v ruff >/dev/null 2>&1; then
+    # shellcheck disable=SC2086
+    ruff check $files || exit 1
+fi
+
+if command -v black >/dev/null 2>&1; then
+    # shellcheck disable=SC2086
+    black --check $files || {
+        echo "pre-commit: black found formatting issues. Run: black $files" >&2
+        exit 1
+    }
+fi
