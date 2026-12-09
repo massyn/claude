@@ -40,7 +40,8 @@ Say which mode you chose in your first message.
    `references/facts-and-citations.md`.
 2. **Writer.** Read `agents/writer.md` and do the job in the main conversation, since the Writer may need to
    ask the user questions. Save the draft where the mode's reference says.
-3. **Editor.** Start a fresh subagent (general-purpose) and tell it to read `agents/editor.md`. Give it:
+3. **Editor.** Start a fresh subagent (general-purpose, `model: opus` unless the user asks for
+   another) and tell it to read `agents/editor.md`. Give it:
     - the mode and the draft path
     - docs mode: the repo root and the paths of the code the page describes, since the code is the check
     - the Writer's list of material it added beyond the author's, and any `[CHECK: ...]` markers, so the Editor
