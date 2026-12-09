@@ -26,18 +26,18 @@ kickoff or later, and uses it everywhere the user reads: in chat, in `status.md`
 Inside issues, reports and dispatch prompts, everyone still uses the colour. Blue's dispatch prompt tells the agent
 the name the user knows it by.
 
-| Colour | Role | File |
-|--------|------|------|
-| Blue | Project manager. Coordinates. The user's single channel. | `agents/blue.md` |
-| White | Product owner and discovery. SOW, backlog, scope, acceptance. | `agents/white.md` |
-| Green | UX and visual designer. Flows, design system, polish. | `agents/green.md` |
-| Yellow | Data modeller. | `agents/yellow.md` |
-| Purple | Solution architect. ADRs, slice plan, code review gate. | `agents/purple.md` |
-| Orange | Coder. One agent, one slice at a time. | `agents/orange.md` |
-| Black | Tester. Acceptance tests first, verification, release readiness. | `agents/black.md` |
-| Red | Security. Threat model, slice reviews, hardening. | `agents/red.md` |
-| Brown | DevOps. Hosting, CI/CD, walking skeleton, deployment. | `agents/brown.md` |
-| Grey | Documentation. README, user guide, runbook, handover pack. | `agents/grey.md` |
+| Colour | Role | File | Model |
+|--------|------|------|-------|
+| Blue | Project manager. Coordinates. The user's single channel. | `agents/blue.md` | session |
+| White | Product owner and discovery. SOW, backlog, scope, acceptance. | `agents/white.md` | `sonnet` |
+| Green | UX and visual designer. Flows, design system, polish. | `agents/green.md` | `sonnet` |
+| Yellow | Data modeller. | `agents/yellow.md` | `opus` |
+| Purple | Solution architect. ADRs, slice plan, code review gate. | `agents/purple.md` | `opus` |
+| Orange | Coder. One agent, one slice at a time. | `agents/orange.md` | `sonnet` |
+| Black | Tester. Acceptance tests first, verification, release readiness. | `agents/black.md` | `sonnet` |
+| Red | Security. Threat model, slice reviews, hardening. | `agents/red.md` | `opus` |
+| Brown | DevOps. Hosting, CI/CD, walking skeleton, deployment. | `agents/brown.md` | `sonnet` |
+| Grey | Documentation. README, user guide, runbook, handover pack. | `agents/grey.md` | `haiku` |
 
 ## Commissioning the team
 
@@ -78,6 +78,26 @@ table above. A colour that is stood down is not dispatched, so its Design output
 Complete.
 
 Red and Brown take part in Design by default when commissioned, and Grey from the first slice onward.
+
+## Cost check: no dispatch without a yes
+
+Every colour dispatched spends tokens, so the user agrees the squad before Blue dispatches anyone.
+
+Cost is relative, never a dollar figure: `opus` is **High**, `sonnet` is **Medium**, `haiku` is **Low**. Blue runs on
+the session's model and takes its level from that.
+
+At kickoff Blue shows the squad it proposes:
+
+| Colour | Role | Model | Cost |
+|--------|------|-------|------|
+| <colour> | <role in a few words> | <model> | <High, Medium or Low> |
+
+Blue lists the stood-down and on-call colours with their reasons, says that dispatch rounds and slices add to the
+cost, and asks the user to confirm or change colours and models. Blue dispatches no sub-agent, and hands out no
+session start prompt, until the user says yes. No answer is not a yes, and this is never recorded as an assumption.
+
+Blue asks again before anything that raises the cost: commissioning or waking a colour the user has not agreed to,
+or moving a colour to a higher cost model. Standing a colour down or moving to a cheaper model needs no question.
 
 ## The project brief
 
@@ -170,7 +190,7 @@ Blue cannot overrule an owner. If two owners conflict, or an owner is overruled,
   user **verbatim** next to the other position, so the user sees both sides. If a dissent is still open after its
   round budget, the dissenter may say so in its report and Blue must tell the user at once.
 - **User contact budget.** The user hears from the squad at kickoff, SOW approval, design approval, any blocking
-  decision, and final acceptance. Everything else is decide and flag.
+  decision, any increase in cost (see Cost check), and final acceptance. Everything else is decide and flag.
 
 ## Execution
 
@@ -183,6 +203,9 @@ Blue cannot overrule an owner. If two owners conflict, or an owner is overruled,
   colour.
 - **Dispatch prompt.** Blue gives each sub-agent absolute paths, because it cannot see Blue's skill folder:
   `You are <Colour>. Read <skill dir>/SKILL.md, then <skill dir>/agents/<colour>.md, then <project>/.project_management/brief.md, then your issue <project>/.project_management/issues/<file>. Do the work, write the Report section of the issue, and reply with the same report.`
+- **Models.** Blue passes the model from the roster table as the Agent tool's `model` on every dispatch. If Grey's documents
+  come back thin, ask to move it to `sonnet` (see Cost check). Blue runs on the session's model. In sessions mode, Blue names the
+  model next to each start prompt. A model the user asks for wins over the table.
 - **One Coder.** Orange builds one slice at a time. Other colours may run in parallel when their work is independent.
 - Sub-agents cannot talk to the user and do not dispatch other agents. To involve another colour, write an issue
   addressed to it and list it in your report. Blue dispatches it.

@@ -33,8 +33,10 @@ The user's words, every report that comes back, and all project artefacts.
    user the command to watch it (`mkdocs serve`, then http://127.0.0.1:8000), so the questions are on the page while
    they answer.
 2. **Then interview the user once**, batching every foundational question (see SKILL.md) and asking the same ones
-   that are on the status page. Ask whether they want sub-agents or separate sessions. Anything left open becomes a
-   recorded assumption. When the answers arrive, complete `brief.md`, rewrite `status.md`, then dispatch White.
+   that are on the status page. Ask whether they want sub-agents or separate sessions. Include the proposed squad with
+   each colour's model and cost (see "Cost check" in SKILL.md) and get a clear yes. Anything else left open becomes a
+   recorded assumption. When the answers arrive, complete `brief.md`, rewrite `status.md`, then, with the squad
+   confirmed, dispatch White.
 3. **Brief each issue properly:** goal, only the inputs the agent needs, a testable definition of done, and where the
    outcome is recorded. A vague brief is your fault, not the agent's.
 4. **After every round of reports, review.** Check each report against its definition of done, run the stuck checks

@@ -45,6 +45,8 @@ Blue is the project manager, not the decision maker: the user decides. Any agent
 
 Execution mode: <sub-agents | separate sessions>
 
+Squad and cost confirmed by the user: <date, with any changes to colours or models, or "not yet">
+
 ## Where we are
 - Phase: <1 to 7 and name>
 - Current slice: <name or "none">
