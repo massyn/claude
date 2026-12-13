@@ -1,6 +1,6 @@
 version: 2
 updates:
   - package-ecosystem: "pip"
-    directory: "/"
+    directory: "/plugins/massyn/skills/flask/assets/template"
     schedule:
       interval: "weekly"
