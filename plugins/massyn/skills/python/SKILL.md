@@ -1,6 +1,6 @@
 ---
 name: python
-description: Python coding conventions - src/<name>/ package layout with a single __main__.py entry point, Python 3.10+, type hints, stdlib-first dependencies, python-dotenv configuration, a run.sh that builds the .venv and starts the app, logging in except blocks, black/ruff formatting, Makefile targets, and pytest testing. Use whenever writing, modifying, reviewing or testing Python code (.py files, requirements.txt, pyproject.toml, Makefile targets for a Python project), including Flask apps, scripts and CLIs - even if the user doesn't say "Python" explicitly.
+description: Python coding conventions - plain scripts run as `python <script>.py`, Python 3.10+, type hints, stdlib-first dependencies, python-dotenv configuration, a run.sh that builds the .venv and starts the app, logging in except blocks, black/ruff formatting, Makefile targets, and pytest testing. Use whenever writing, modifying, reviewing or testing Python code (.py files, requirements.txt, pyproject.toml, Makefile targets for a Python project), including Flask apps, scripts and CLIs - even if the user doesn't say "Python" explicitly.
 ---
 
 # Python development
@@ -13,39 +13,32 @@ description: Python coding conventions - src/<name>/ package layout with a singl
 
 ## Project layout
 
-Someone cloning the repo must see at a glance where the code lives and how to start it. Code lives in
-a package under `src/`, never as loose modules at the root. This applies to scripts, CLIs and
-libraries; Flask apps follow the `flask` skill (`run.py` and an `app/` package) instead.
+Write plain scripts. Someone must be able to run one with `python <script>.py`, with no package to
+install and no `-m`. A Flask app follows the `flask` skill (`run.py` and an `app/` package) instead.
 
 ```
 <project>/
-  run.sh                 # builds .venv, installs, starts the package
-  pyproject.toml         # metadata, dependencies, [project.scripts] entry
-  Makefile  README.md  LICENSE  .env.example  .gitignore
-  src/<name>/
-    __init__.py
-    __main__.py          # entry point: wiring only, so `python -m <name>` works
-    cli.py               # argument parsing, calls into the modules
-    <concern>.py         # one module per functional concern
-    <resource>/          # package data (themes, templates) lives beside the code that uses it
+  <script>.py            # what you run; ends with `if __name__ == "__main__":`
+  <concern>.py           # only when a script is too big for one file
+  requirements.txt
+  run.sh  README.md  .env.example  .gitignore
   tests/
   etc/  data/  .cache/   # as the devops skill's repository layout describes
 ```
 
-- **Root holds only** `run.sh`, `pyproject.toml` (or `requirements.txt` for a non-installable
-  script), `Makefile`, `README.md`, `LICENSE`, `.env.example`, `.gitignore`, and the folders `src/`,
-  `tests/`, `etc/` and `data/`. A `.py` file at the root is a layout error.
-- **One entry point.** `src/<name>/__main__.py` is the way in and `run.sh` launches it with
-  `-m <name>`. Declare a console script under `[project.scripts]` in `pyproject.toml` too when the
-  tool is installed (`<name> = "<name>.cli:main"`). `cli.py` is the argparse module inside the
-  package, not the entry point.
-- **Imports go through the package** (`from <name>.deck import load_deck`), never bare
-  (`from deck import ...`) and never by putting the root on `sys.path`. Install the project with
-  `pip install -q -e .` so `src/` is importable, and the same imports work in tests - no
-  `pythonpath` setting in `pytest.ini`.
-- Package name: short, lowercase, valid identifier, matching the repository name.
-- Paths to bundled resources are resolved from the package (`Path(__file__).parent / "themes"`);
-  paths to user data and configuration come from the environment (see Configuration).
+- **One script, one file.** Start with a single file at the root. Split it only when it grows enough
+  that the `engineering` skill's size guidance applies, into modules beside it with plain imports
+  (`from <concern> import ...`). The script that gets run stays obvious.
+- **The entry point is `if __name__ == "__main__":`** in the script itself, calling `main()`. No
+  `__main__.py`, no `src/`, no `[project.scripts]`, no `pip install -e .`.
+- **Name the script after what it does**, and never after a standard library or dependency module
+  (`secrets.py`, `logging.py`): it would replace that module for everything run from the folder.
+- **Tests import the script directly.** Set `pythonpath = ["."]` under `[tool.pytest.ini_options]`
+  in `pyproject.toml`.
+- Paths to bundled files are resolved from the script (`Path(__file__).parent / "themes"`), so it
+  runs from any folder; paths to user data come from the environment (see Configuration).
+- **The exception is a package published to PyPI**, which needs a package folder and
+  `pyproject.toml` to be installable.
 - **Existing projects that don't follow this: report, don't move.** List the drift as a finding and
   restructure only when the user says so.
 
@@ -93,13 +86,12 @@ libraries; Flask apps follow the `flask` skill (`run.py` and an `app/` package) 
   "$VENV_PYTHON" -m pip install -q --upgrade pip
   "$VENV_PYTHON" -m pip install -q -r requirements.txt
 
-  exec "$VENV_PYTHON" -m app "$@"   # replace "app" with the package name
+  exec "$VENV_PYTHON" script.py "$@"   # replace with the script's name
   ```
 
-- Change only the last line to suit the project. A package under `src/` (the default, see Project
-  layout) installs with `pip install -q -e .` in place of the `requirements.txt` line and ends with
-  `exec "$VENV_PYTHON" -m <name> "$@"`. A Flask app uses `run.py`. Keep the rest as is.
-- Call the venv's interpreter directly (`$VENV_PYTHON -m pip`, `$VENV_PYTHON app.py`) - never rely on
+- Change only the last line to suit the project. A Flask app uses `run.py`. Keep the rest as is.
+  `run.sh` is a convenience: the script must still run with `python <script>.py`.
+- Call the venv's interpreter directly (`$VENV_PYTHON -m pip`, `$VENV_PYTHON <script>.py`) - never rely on
   `activate` or on whichever `python`/`pip` is first on `PATH`.
 - Commit it executable with LF line endings (`git update-index --chmod=+x run.sh` on Windows).
 - Use the same `.venv/bin/python` / `.venv/Scripts/python` interpreter for any other commands you
