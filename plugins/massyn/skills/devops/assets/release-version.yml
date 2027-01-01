@@ -1,10 +1,11 @@
 # Parts to add to a PyPI package's publish workflow. Replace <package> with the distribution name.
 # Every push to main releases: the repo's version if higher than PyPI's, otherwise PyPI's plus 0.0.1.
 
-# Top level: one run per branch at a time, so two merges cannot choose the same version.
+# Top level: one run per branch at a time, so two merges cannot choose the same version. queue: max keeps
+# every waiting run; by default a newer one would replace it.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: false
+  queue: max
 
 jobs:
   version:
@@ -13,6 +14,8 @@ jobs:
       version: ${{ steps.choose.outputs.version }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the release tags
 
       - uses: actions/setup-python@v7
         with:
@@ -25,6 +28,8 @@ jobs:
           python - <<'EOF'
           import json
           import os
+          import re
+          import subprocess
           import tomllib
           import urllib.request
 
@@ -35,12 +40,30 @@ jobs:
           with urllib.request.urlopen("https://pypi.org/pypi/<package>/json") as resp:
               published = Version(json.load(resp)["info"]["version"])
 
-          if local > published:
+          # A merge to main always releases. The publish job tags the version before uploading it, so
+          # a rerun of the same commit finds its tag and reuses it. Otherwise release the repo's
+          # version if it is new, else the next patch. Only a push publishes.
+          refs = subprocess.run(
+              ["git", "for-each-ref", "--format=%(refname:short) %(objectname) %(parent)", "refs/tags/v*"],
+              capture_output=True,
+              text=True,
+              check=True,
+          ).stdout.splitlines()
+          tags = {
+              Version(name): commits
+              for name, *commits in (line.split() for line in refs)
+              if re.fullmatch(r"v\d+\.\d+\.\d+", name) # ignore other tags, such as v.1.0
+          }
+          mine = [version for version, commits in tags.items() if os.environ["GITHUB_SHA"] in commits]
+          latest = max([published, *tags])
+          if os.environ["GITHUB_EVENT_NAME"] != "push":
+              release = local if local > published else published
+          elif mine:
+              release = max(mine)
+          elif local > latest:
               release = local
-          elif os.environ["GITHUB_EVENT_NAME"] == "push":
-              release = f"{published.major}.{published.minor}.{published.micro + 1}"
           else:
-              release = published
+              release = f"{latest.major}.{latest.minor}.{latest.micro + 1}"
           print(f"local={local}  published={published}  release={release}")
           with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
               fh.write(f"version={release}\n")
@@ -50,6 +73,9 @@ jobs:
     needs: [version] # plus the test jobs
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # push the release tag
+      id-token: write # PyPI trusted publishing
     steps:
       - uses: actions/checkout@v7
 
@@ -63,4 +89,31 @@ jobs:
           VERSION: ${{ needs.version.outputs.version }}
         run: python3 .github/scripts/bump_version.py --set "$VERSION"
 
-      # ... build and publish as before
+      - name: Get version
+        id: version
+        run: echo "version=${{ needs.version.outputs.version }}" >> "$GITHUB_OUTPUT"
+
+      # ... build here, then:
+
+      # The tag holds the source as built, with its version. It is not on main: only the tag is
+      # pushed. It exists before the upload so that a rerun reuses this version.
+      - name: Tag the release
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          if git ls-remote --exit-code --tags origin "refs/tags/v${VERSION}" > /dev/null; then
+              echo "v${VERSION} is already tagged"
+              exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --quiet || git commit -q -am "Release ${VERSION}"
+          git tag "v${VERSION}"
+          git push -q origin "refs/tags/v${VERSION}"
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          skip-existing: true # a rerun after a successful upload
+
+      # A GitHub Release step, if any, uses --verify-tag and skips a release that already exists.
