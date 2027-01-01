@@ -126,9 +126,7 @@ single PR, related or not:
    `origin/main` if the package is not published yet).
 2. Bump it by semver: **patch** for fixes and data-only changes, **minor** for new features or additive
    columns/options, **major** for anything breaking. If it is unclear which applies, ask.
-A patch release needs no bump (see Releasing on PyPI packages). For a minor or major one:
-
-3. Set the new version in every place the repo keeps it, in the same branch - typically
+3. A patch release needs no bump (see Releasing on PyPI packages). For a minor or major one, set the new version in every place the repo keeps it, in the same branch - typically
    `pyproject.toml`, `__version__` in the package's `__init__.py`, and any test asserting the version.
    Find them all with a search for the old version string. CI (e.g. posture's `publish.yml`) fails the PR
    when the locations disagree.
