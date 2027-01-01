@@ -1,0 +1,66 @@
+# Parts to add to a PyPI package's publish workflow. Replace <package> with the distribution name.
+# Every push to main releases: the repo's version if higher than PyPI's, otherwise PyPI's plus 0.0.1.
+
+# Top level: one run per branch at a time, so two merges cannot choose the same version.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.choose.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Choose the release version
+        id: choose
+        run: |
+          pip install -q packaging
+          python - <<'EOF'
+          import json
+          import os
+          import tomllib
+          import urllib.request
+
+          from packaging.version import Version
+
+          with open("pyproject.toml", "rb") as fh:
+              local = Version(tomllib.load(fh)["project"]["version"])
+          with urllib.request.urlopen("https://pypi.org/pypi/<package>/json") as resp:
+              published = Version(json.load(resp)["info"]["version"])
+
+          if local > published:
+              release = local
+          elif os.environ["GITHUB_EVENT_NAME"] == "push":
+              release = f"{published.major}.{published.minor}.{published.micro + 1}"
+          else:
+              release = published
+          print(f"local={local}  published={published}  release={release}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write(f"version={release}\n")
+          EOF
+
+  publish:
+    needs: [version] # plus the test jobs
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      # Every job that builds from the source (package, container image) needs this step first.
+      - name: Set the release version
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
+        run: python3 .github/scripts/bump_version.py --set "$VERSION"
+
+      # ... build and publish as before

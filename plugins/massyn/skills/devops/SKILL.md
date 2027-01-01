@@ -115,7 +115,8 @@ single PR, related or not:
 ### Naming
 
 - **Packages published to PyPI:** the branch is named after the version it will release - bare semver,
-  no `v` prefix (`1.9.3`, `2.1.0`).
+  no `v` prefix (`1.9.3`, `2.1.0`). A change that leaves the version to the publish run takes a short
+  kebab-case name.
 - **Everything else** (Flask apps, config repos): short kebab-case naming the change (`docs`,
   `uptimerobot`, `pwa-tab-bar`).
 
@@ -125,28 +126,36 @@ single PR, related or not:
    `origin/main` if the package is not published yet).
 2. Bump it by semver: **patch** for fixes and data-only changes, **minor** for new features or additive
    columns/options, **major** for anything breaking. If it is unclear which applies, ask.
+A patch release needs no bump (see Releasing on PyPI packages). For a minor or major one:
+
 3. Set the new version in every place the repo keeps it, in the same branch - typically
    `pyproject.toml`, `__version__` in the package's `__init__.py`, and any test asserting the version.
    Find them all with a search for the old version string. CI (e.g. posture's `publish.yml`) fails the PR
-   when the locations disagree or the version is not above PyPI's.
+   when the locations disagree.
 
-### Dependabot on PyPI packages
+### Releasing on PyPI packages
 
-A Dependabot merge to main of a package published to PyPI triggers the publish workflow. If the version has
-not changed, PyPI rejects the upload (HTTP 400, file exists) and main goes red. So every PyPI package
-that uses Dependabot must raise its patch version (0.0.1) on each Dependabot pull request:
+**Every merge to main publishes a release.** The publish workflow chooses the version when it runs on the
+push: the repo's version if it is higher than PyPI's, otherwise PyPI's version plus 0.0.1. It writes that
+version into the checkout before building and commits nothing. So:
 
-- Copy `assets/bump_version.py` to `.github/scripts/bump_version.py` and
-  `assets/dependabot-version-bump.yml` to `.github/workflows/dependabot-version-bump.yml`.
-- The workflow runs only for `dependabot[bot]`, runs the script from the base branch (never code from the
-  Dependabot branch), and pushes the bump to the Dependabot branch. The script changes the version in
-  `pyproject.toml`, `setup.py` and the package `__init__.py`, and any test asserting `__version__`. It
-  stops with an error if those places disagree, and does nothing if the version has already moved.
+- a patch release, including a Dependabot update, needs no bump by anyone;
+- for a minor or major release, bump the version in the branch, starting from PyPI's version;
+- the version in the repo can be behind PyPI. PyPI is the authority.
+
+To set this up in a package:
+
+- Copy `assets/bump_version.py` to `.github/scripts/bump_version.py`. `--set` writes the version to
+  `pyproject.toml`, `setup.py`, the package `__init__.py` and any test asserting `__version__`, and stops
+  with an error if those places disagree.
+- Add the parts in `assets/release-version.yml` to the publish workflow.
+- PR checks must not require a bump. Checks that should run on anything that ships (such as a live smoke
+  test) run on every PR, not only on a bumped one.
+- Never push a version commit to a Dependabot branch or to main. A commit pushed to a PR with the
+  workflow's token holds CI until someone approves it, and a ruleset on main rejects a direct push.
+- No auto-merge made with `GITHUB_TOKEN`: such a merge starts no publish run. The user merges.
 - Dependabot branches keep their `dependabot/...` names; the "branch named after the version" rule is for
   branches you create.
-- A push made with the workflow's token does not re-run CI on the bump commit. That is acceptable for a
-  version-only change.
-- Adding this to a package is itself a release: bump the version with the script on the branch that adds it.
 
 ### Dependabot alerts - fix them
 
@@ -168,7 +177,7 @@ gh api "repos/{owner}/{repo}/dependabot/alerts?state=open" --jq '.[] | [.number,
   user instead of leaving the pin as it was without a word.
 - Commit and push through the normal workflow for the repo (main in a direct repo, a working branch and PR
   in a CI/CD repo). Never dismiss, close or reopen an alert; that is the user's call.
-- A package published to PyPI is a release: bump its version as in "Choosing the version".
+- A package published to PyPI releases the fix when the PR is merged (see Releasing on PyPI packages).
 
 ## Committing
 
