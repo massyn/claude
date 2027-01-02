@@ -135,7 +135,8 @@ single PR, related or not:
 
 **Every merge to main publishes a release.** The publish workflow chooses the version when it runs on the
 push: the repo's version if it is higher than PyPI's, otherwise PyPI's version plus 0.0.1. It writes that
-version into the checkout before building and commits nothing. So:
+version into the checkout before building. Before uploading, it commits that source to a `v<version>` tag
+only, never to main, so a rerun of the same commit reuses the version. So:
 
 - a patch release, including a Dependabot update, needs no bump by anyone;
 - for a minor or major release, bump the version in the branch, starting from PyPI's version;
@@ -146,7 +147,9 @@ To set this up in a package:
 - Copy `assets/bump_version.py` to `.github/scripts/bump_version.py`. `--set` writes the version to
   `pyproject.toml`, `setup.py`, the package `__init__.py` and any test asserting `__version__`, and stops
   with an error if those places disagree.
-- Add the parts in `assets/release-version.yml` to the publish workflow.
+- Add the parts in `assets/release-version.yml` to the publish workflow. Keep `queue: max` on its
+  concurrency group (without it a newer run replaces a waiting release), `fetch-depth: 0` where the
+  version is chosen, and `skip-existing: true` on the upload.
 - PR checks must not require a bump. Checks that should run on anything that ships (such as a live smoke
   test) run on every PR, not only on a bumped one.
 - Never push a version commit to a Dependabot branch or to main. A commit pushed to a PR with the
